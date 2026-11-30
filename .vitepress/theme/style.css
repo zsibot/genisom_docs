@@ -20,11 +20,14 @@
 
 .VPNavBarTitle .title {
   display: grid;
-  grid-template-columns: max-content;
+  grid-template-columns: minmax(0, max-content);
   align-content: center;
   justify-items: center;
-  gap: 14px;
-  line-height: 20px;
+  gap: 4px;
+  line-height: 18px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
 }
 
 .docs-brand-logos {
@@ -37,10 +40,12 @@
   height: 24px;
 }
 
-.docs-brand-logos img + img {
-  margin-left: 12px;
-  padding-left: 12px;
-  border-left: 1px solid var(--vp-c-divider);
+.docs-brand-logos img:lang(en) {
+  /* Crop the transparent padding of the English logo. */
+  width: 165px;
+  max-width: none;
+  margin-inline: -22px;
+  object-fit: cover;
 }
 
 .dark .docs-brand-logos {
@@ -49,8 +54,16 @@
   background-color: #fff;
 }
 
-.dark .docs-brand-logos img + img {
-  border-left-color: #e5e7eb;
+.vp-doc :is(.m1-version-matrix, .l2-version-matrix) tbody tr,
+.vp-doc :is(.m1-version-matrix, .l2-version-matrix) th[scope='rowgroup'] {
+  background-color: var(--vp-c-bg);
+}
+
+@media (max-width: 959px) {
+  .VPNavBar .container > .title {
+    min-width: 0;
+    flex-shrink: 1;
+  }
 }
 
 @media (max-width: 480px) {

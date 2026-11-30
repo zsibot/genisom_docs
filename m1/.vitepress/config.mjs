@@ -1,23 +1,21 @@
 import { cp } from 'node:fs/promises'
 import { join } from 'node:path'
 import { defineConfig } from 'vitepress'
+import { docsBase } from '../../.vitepress/docs-base.mjs'
+import { docsNav } from '../../.vitepress/docs-nav.mjs'
 
 export default defineConfig({
   lang: 'zh-CN',
   title: '智身铜锤 M1 SDK 开发文档',
   description: '智身铜锤 M1 系列的设备使用、SDK 开发和接口参考',
-  base: '/genisom_docs/m1/',
+  base: docsBase('m1'),
   async buildEnd({ srcDir, outDir }) {
     await cp(join(srcDir, 'assets', 'downloads'), join(outDir, 'assets', 'downloads'), {
       recursive: true,
     })
   },
   themeConfig: {
-    nav: [
-      { component: 'M1DocsVersion', props: { docsVersion: 'V0.1', sdkVersion: '0.2.3' } },
-      { text: '首页', link: '/' },
-      { text: 'GitHub', link: 'https://github.com/zsibot/genisom_docs' },
-    ],
+    nav: docsNav('m1'),
     sidebar: [
       {
         text: '产品与设备',
@@ -32,7 +30,7 @@ export default defineConfig({
         items: [
           { text: 'M1 系统与 SDK 版本兼容性', link: '/md/sdk-version-compatibility' },
           { text: '快速开始', link: '/md/04-sdk-quickstart' },
-          { text: '控制流程与任务机制', link: '/md/05-sdk-control-flow-and-task-handling' },
+          { text: 'M1 SDK 控制流程', link: '/md/05-sdk-control-flow-and-task-handling' },
           {
             text: '接口参考',
             link: '/md/06-sdk-api-reference',
@@ -50,6 +48,7 @@ export default defineConfig({
             collapsed: false,
             items: [
               { text: '视频流读取', link: '/md/video-stream-reading' },
+              { text: '传感器数据读取', link: '/md/sensor-data-reading' },
             ],
           },
           { text: '回调、数据类型与状态参考', link: '/md/07-callbacks-data-types-and-status-reference' },

@@ -1,4 +1,4 @@
-# 机器人控制
+# M1机器人控制
 
 [接口概览](./06-sdk-api-reference.md) | [通用参数和返回值](./06-sdk-api-reference.md#通用参数和返回值)
 
@@ -24,7 +24,7 @@ std::error_code ReleaseControl(
 
 主动释放控制权。程序退出或不再控制机器人时建议调用。
 
-控制权的申请、接管和恢复流程见 [M1 SDK 控制流程与任务机制](./05-sdk-control-flow-and-task-handling.md#控制权机制)。
+控制权的申请、接管和恢复流程见 [M1 SDK 控制流程](./05-sdk-control-flow-and-task-handling.md#控制权机制)。
 
 ## 安全控制
 
@@ -132,7 +132,7 @@ std::error_code Turn(
     WriteHandler handler = [](const std::error_code&, std::size_t) {});
 ```
 
-原地模式下控制机体左右翻滚：`0` 恢复，`1` 左翻滚，`2` 右翻滚。其他值返回 `std::errc::invalid_argument`。
+原地模式下控制机体旋转。`0` 恢复，`1` 左旋转，`2` 右旋转。其他值返回 `std::errc::invalid_argument`。
 
 ### ControlHead
 

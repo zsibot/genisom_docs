@@ -1,14 +1,15 @@
 <script setup>
 defineProps({
   docsVersion: { type: String, required: true },
-  sdkVersion: { type: String, required: true },
+  sdkVersion: String,
   screenMenu: Boolean,
+  english: Boolean,
 })
 </script>
 
 <template>
   <span class="docs-version" :class="{ 'screen-menu': screenMenu }">
-    {{ docsVersion }}（SDK版本{{ sdkVersion }}）
+    {{ docsVersion }}<template v-if="sdkVersion">{{ english ? ` (SDK ${sdkVersion})` : `（SDK版本${sdkVersion}）` }}</template>
   </span>
 </template>
 
